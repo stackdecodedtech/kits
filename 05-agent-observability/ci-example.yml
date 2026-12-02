@@ -1,0 +1,14 @@
+# Example GitHub Actions workflow. To use it in your own repo, copy it to
+# .github/workflows/agent-evals.yml and adjust the paths.
+name: agent-evals
+on: [pull_request]
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r 05-agent-observability/requirements.txt
+      - run: python 05-agent-observability/evals/run_evals.py   # exit code 1 blocks the merge
